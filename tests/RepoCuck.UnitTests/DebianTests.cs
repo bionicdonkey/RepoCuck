@@ -87,6 +87,15 @@ public class ArAndControlTests
     }
 
     [Fact]
+    public void Zstd_control_tar_is_supported()
+    {
+        using var ms = new MemoryStream(DebBuilder.Build("a1", "1", "all", compression: "zst"));
+        var info = DebInspector.Inspect(ms, 1 << 20);
+        Assert.Equal("a1", info.Control.Package);
+        Assert.Equal("control.tar.zst", info.ControlArchiveName);
+    }
+
+    [Fact]
     public void Missing_maintainer_is_accepted_and_empty_maintainer_dropped()
     {
         var deb = DebBuilder.Build("a1", "1", "all", maintainer: "");

@@ -36,6 +36,9 @@ public static class DebBuilder
                 var ms = new MemoryStream();
                 using (var gz = new GZipStream(ms, CompressionLevel.Optimal, true)) gz.Write(tarBytes);
                 ctrl = ms.ToArray(); name = "control.tar.gz"; break;
+            case "zst":
+                using (var zstd = new ZstdSharp.Compressor()) ctrl = zstd.Wrap(tarBytes).ToArray();
+                name = "control.tar.zst"; break;
             case "none": ctrl = tarBytes; name = "control.tar"; break;
             default: throw new ArgumentException(compression);
         }
