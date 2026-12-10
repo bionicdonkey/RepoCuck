@@ -26,7 +26,9 @@ LABEL org.opencontainers.image.title="RepoCuck" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.revision="${VCS_REF}"
 # The base image already defines the non-root user `app` (UID 1654); reuse it.
+# Apply pending Ubuntu security updates too: the base image can lag behind the archive.
 RUN apt-get update \
+ && apt-get upgrade -y \
  && apt-get install -y --no-install-recommends gnupg xz-utils ca-certificates curl \
  && rm -rf /var/lib/apt/lists/* \
  && install -d -o app -g app -m 0750 /data
