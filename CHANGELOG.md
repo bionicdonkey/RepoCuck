@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+* **Security:** pin `Microsoft.Bcl.Cryptography` 10.0.16 (CVE-2026-128145, denial of service). Rebuilt images also pick up .NET runtime 10.0.16.
+
 ## 1.0.1 — 2026-10-25
 
 * **New web interface:** redesigned app shell with sidebar navigation and an approvals counter, a copyable install strip with the
