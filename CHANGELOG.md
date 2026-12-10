@@ -1,9 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.0.2 — 2026-12-10
 
 * **Security:** pin `Microsoft.Bcl.Cryptography` 10.0.16 (CVE-2026-128145, denial of service). Rebuilt images also pick up .NET runtime 10.0.16.
 * **Security:** the image build applies pending Ubuntu updates (glibc CVE-2026-136270).
+* **Dependencies:** package and GitHub Actions updates; the image is now built with the .NET 11 SDK and still runs on .NET 10.
 
 ## 1.0.1 — 2026-10-25
 
